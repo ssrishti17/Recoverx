@@ -1,0 +1,12 @@
+# RecoverX runtime dependencies. The deterministic core (risk, diagnosis,
+# decision, policy, guardrails, simulator) uses only the standard library;
+# these are for the API layer, the optional real LLM provider and the
+# Razorpay Test Mode client.
+#
+#     pip install -r requirements.txt
+#
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+pydantic>=2.5,<3.0
+httpx>=0.26,<1.0   # Razorpay client, optional OpenAI provider, and FastAPI TestClient in tests
+pytest>=8.0,<9.0

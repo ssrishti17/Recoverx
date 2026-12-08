@@ -1,0 +1,23 @@
+# One container serves the UI and the API.
+#
+#     docker compose up --build        # then open http://localhost:8000
+#
+# To switch on the real integrations, copy .env.example to .env and fill it in.
+services:
+  recoverx:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - recoverx-data:/data   # keeps payment links and webhook history across restarts
+    env_file:
+      - path: .env
+        required: false
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  recoverx-data:

@@ -1,0 +1,26 @@
+# Render Blueprint: one click deploy of the single-container image.
+services:
+  - type: web
+    name: recoverx
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    # The free plan has an ephemeral disk: payment links and webhook history are
+    # lost whenever the instance restarts. On a paid plan, uncomment:
+    # disk:
+    #   name: recoverx-data
+    #   mountPath: /data
+    #   sizeGB: 1
+    envVars:
+      - key: RECOVERX_TRUST_PROXY
+        value: "1"
+      - key: RECOVERX_LLM_PROVIDER
+        value: openai
+      - key: RECOVERX_LLM_API_KEY
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
